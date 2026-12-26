@@ -18,6 +18,20 @@ class Setup
         var key = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PulseMonitorWinUI";
         try
         {
+            // Verify the embedded payload without installing or changing user settings.
+            if (a.Length == 1 && a[0] == "--verify")
+            {
+                using var archive = new ZipArchive(Assembly.GetExecutingAssembly().GetManifestResourceStream("app"));
+                foreach (var name in new[] { "PulseMonitor.exe", "PulseMonitor.dll", "PulseMonitor.pri", "App.xbf", "Pulse.ico", "Pulse.png" })
+                    if (archive.GetEntry(name) is not { Length: > 0 })
+                        throw new InvalidDataException(name);
+                foreach (var entry in archive.Entries)
+                {
+                    using var stream = entry.Open();
+                    stream.CopyTo(Stream.Null);
+                }
+                return;
+            }
             if (a.Length > 0 && a[0] == "/remove")
             {
                 if (MessageBox.Show("Remove Pulse Monitor? Your usage history will be kept.", "Pulse", MessageBoxButtons.YesNo) != DialogResult.Yes)

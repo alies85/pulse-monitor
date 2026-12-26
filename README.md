@@ -9,6 +9,14 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-6654da"></a>
 </p>
 
+## Install
+
+**[Download Pulse Monitor for Windows x64](https://github.com/alies85/pulse-monitor/releases/latest/download/PulseSetup.exe)** · [Release notes and checksums](https://github.com/alies85/pulse-monitor/releases/latest)
+
+On Windows 11 or Windows 10 (build 19041 or later), run **PulseSetup.exe**. The release installer includes the .NET desktop runtime and installs for your Windows account. If Pulse is running, select **Exit Pulse** from the tray before updating. GitHub builds are unsigned.
+
+**Microsoft Store — planned.** Once the free listing is live, open **Pulse Monitor** in the Microsoft Store and select **Get** to install it in one step. Until then, use the GitHub download above.
+
 ## Track down a spike
 
 1. Open **Overview** to compare upload and download speeds over the last two minutes.
@@ -28,6 +36,8 @@ cd pulse-monitor
 ```
 
 Run `artifacts/setup/PulseSetup.exe` for a per-user installation with a Start menu shortcut and Windows notification registration. The local build is unsigned. It does not create an elevated sign-in task.
+
+To reproduce the standalone GitHub download, run `./build.ps1 -ReleaseInstaller -SmokeTest`. The script verifies the embedded files without installing them and writes `SHA256SUMS.txt` beside the installer.
 
 For development, open `PulseMonitor.slnx` and select the Monitor project. Run `dotnet run --project tests/Checks` for isolated usage and alert tests. Use `./build.ps1 -SmokeTest` in a normal interactive Windows session to exercise WinUI controls, tab navigation and the tray menu.
 
