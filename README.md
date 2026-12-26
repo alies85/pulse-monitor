@@ -5,7 +5,7 @@
 <p align="center">A Windows network monitor for finding the apps behind sudden spikes in data usage.</p>
 
 <p align="center">
-  <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-0078D4">
+  <a href="https://github.com/alies85/pulse-monitor/actions/workflows/windows.yml"><img alt="Windows build" src="https://github.com/alies85/pulse-monitor/actions/workflows/windows.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-6654da"></a>
 </p>
 
