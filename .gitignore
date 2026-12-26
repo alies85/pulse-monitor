@@ -1,0 +1,16 @@
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+*.pfx
+*.cer
+*.key
+.env*
+*.log
+*.zip
+*.msix*
+usage.json*
+*.bak
+*.tmp
+*.suo

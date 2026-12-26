@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Setup/Setup.csproj" />
+  </Folder>
+  <Folder Name="/src/Monitor/">
+    <Project Path="src/Monitor/PulseMonitor.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Checks/Checks.csproj" />
+  </Folder>
+</Solution>
