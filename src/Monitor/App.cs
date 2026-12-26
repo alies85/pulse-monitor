@@ -93,7 +93,11 @@ public partial class PulseApp : Application
     }
     static void Native(string message, bool test)
     {
+#if STORE_PACKAGE
+        var n = ToastNotificationManager.CreateToastNotifier();
+#else
         var n = ToastNotificationManager.CreateToastNotifier(AppId);
+#endif
         if (n.Setting != NotificationSetting.Enabled)
             throw new InvalidOperationException("Notifications disabled in Windows Settings.");
         var doc = new Windows.Data.Xml.Dom.XmlDocument();
