@@ -1,0 +1,63 @@
+name: Prepare Windows release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Existing draft tag (vX.Y.Z)
+        required: true
+        type: string
+      commit:
+        description: Full source commit of the draft
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.version }}
+      SOURCE: ${{ inputs.commit }}
+    steps:
+      - name: Require a draft targeting this exact commit
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ($env:TAG -notmatch '^v\d+\.\d+\.\d+$' -or $env:SOURCE -notmatch '^[0-9a-f]{40}$') { throw 'Invalid version or SHA' }
+          $draft = gh release view $env:TAG --repo $env:GITHUB_REPOSITORY --json isDraft,targetCommitish | ConvertFrom-Json
+          if (!$draft.isDraft -or $draft.targetCommitish -ne $env:SOURCE) { throw 'Draft mismatch' }
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build, run checks and verify installer payload
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content Directory.Build.props -Raw)).Project.PropertyGroup.Version
+          if ("v$version" -ne $env:TAG) { throw 'Version mismatch' }
+          ./build.ps1 -ReleaseInstaller
+      - name: Stage installer and checksums for manual publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $draft = gh release view $env:TAG --json isDraft,targetCommitish | ConvertFrom-Json
+          if (!$draft.isDraft -or $draft.targetCommitish -ne $env:SOURCE) { throw 'Draft changed' }
+          gh release upload $env:TAG artifacts/setup/PulseSetup.exe artifacts/setup/SHA256SUMS.txt --clobber
+          if ($LASTEXITCODE) { throw 'Upload failed' }
+          $assets = (gh release view $env:TAG --json assets | ConvertFrom-Json).assets
+          foreach ($file in 'PulseSetup.exe','SHA256SUMS.txt') {
+            $hash = (Get-FileHash "artifacts/setup/$file").Hash
+            if (($assets | Where-Object name -eq $file).digest -ne "sha256:$hash") { throw "Digest mismatch for $file" }
+            Write-Output "$file SHA256 $hash"
+          }
