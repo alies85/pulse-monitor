@@ -1,33 +1,59 @@
-<p align="center"><img src="src/Monitor/Pulse.png" alt="" width="88"></p>
+<p align="center">
+  <img src="src/Monitor/Pulse.png" width="80" alt="">
+</p>
 
 <h1 align="center">Pulse Monitor</h1>
 
-<p align="center">A Windows network monitor for finding the apps behind sudden spikes in data usage.</p>
+<p align="center">
+  A free Windows network monitor that helps you find which apps are using your bandwidth.
+</p>
+
+<p align="center">
+  <a href="https://github.com/alies85/pulse-monitor/releases/latest/download/PulseSetup.exe"><strong>Download for Windows x64</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://apps.microsoft.com/detail/9N1KL4DSCNX4"><strong>Microsoft Store</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/alies85/pulse-monitor/releases/latest">Release notes &amp; checksums</a>
+</p>
 
 <p align="center">
   <a href="https://github.com/alies85/pulse-monitor/actions/workflows/windows.yml"><img alt="Windows build" src="https://github.com/alies85/pulse-monitor/actions/workflows/windows.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-6654da"></a>
+  <a href="https://github.com/alies85/pulse-monitor/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/alies85/pulse-monitor?color=3656ca"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-007c72"></a>
 </p>
+
+![Pulse Monitor overview with sample download and upload speeds, a two-minute chart and the five busiest apps](docs/overview.png)
 
 ## Install
 
-**[Download Pulse Monitor for Windows x64](https://github.com/alies85/pulse-monitor/releases/latest/download/PulseSetup.exe)** · [Release notes and checksums](https://github.com/alies85/pulse-monitor/releases/latest)
+Pulse runs on **Windows 11** and **Windows 10 build 19041 or later** on x64 PCs.
 
-On Windows 11 or Windows 10 (build 19041 or later), run **PulseSetup.exe**. The release installer includes the .NET desktop runtime and installs for your Windows account. If Pulse is running, select **Exit Pulse** from the tray before updating. GitHub builds are unsigned.
+- **[Microsoft Store](https://apps.microsoft.com/detail/9N1KL4DSCNX4)** — Open the listing and select **Get** for a free installation. If the listing isn't available yet, use the GitHub installer below.
+- **[GitHub Releases](https://github.com/alies85/pulse-monitor/releases/latest)** — Download and run **PulseSetup.exe**. It installs for your Windows account and includes the .NET desktop runtime. GitHub builds are unsigned. To verify your download, compare `Get-FileHash .\PulseSetup.exe` with `SHA256SUMS.txt` from the same release.
 
-**Microsoft Store — planned.** Once the free listing is live, open **Pulse Monitor** in the Microsoft Store and select **Get** to install it in one step. Until then, use the GitHub download above.
+Updating from GitHub? Right-click the tray icon and choose **Exit Pulse** before running the new installer. Closing the window keeps Pulse running.
 
-## Track down a spike
+## Find out where your data went
 
-1. Open **Overview** to compare upload and download speeds over the last two minutes.
-2. Choose **Enable app tracking** and approve the Windows prompt to see per-process traffic. Without elevation, Pulse tracks device totals.
-3. Open **Apps** and select a name to see available process details. **Manage** lets you pause outbound traffic or cap uploads for eligible executables.
-4. Set thresholds in **Alerts**. Pulse checks a ten-second burst and a rolling minute, with a two-minute cooldown per app.
-5. Compare daily totals in **History**. Close the window to keep monitoring in the tray. Choose **Exit Pulse** to end monitoring and release temporary rules.
+| What you want to know | Where to look |
+| --- | --- |
+| Is my connection busy right now? | **Overview** charts the last two minutes of downloads and uploads alongside today's total. |
+| Which app caused that spike? | **Apps** shows live traffic and daily usage. Select an app to inspect available process details and executable paths. |
+| Can I stop a transfer? | In **Apps → Manage**, pause outbound traffic or set an upload limit for a supported executable. Use **Resume** to remove the rule. |
+| Can Windows warn me next time? | **Alerts** checks a ten-second burst and a rolling one-minute total. Each app has a two-minute cooldown. |
+| Was yesterday different? | **History** keeps up to 90 recorded days. Expand a date to compare apps side by side. |
 
-## Build on Windows
+**Administrator access is optional.** Device totals and alerts work immediately. Choose **Enable app tracking** and approve the Windows prompt for per-app monitoring and traffic controls. Upload limits require Windows NetQos. Exiting normally releases temporary rules.
 
-Use an x64 Windows 10 (build 19041+) or Windows 11 PC, the .NET 10 SDK and PowerShell. Install the x64 .NET 10 Desktop Runtime on machines running the framework-dependent installer.
+## Privacy and accuracy
+
+Pulse keeps usage history on your PC. No account or subscription is required. The [privacy notice](PRIVACY.md) explains what is stored and how to remove it.
+
+Adapter totals can include local network traffic. A VPN may report bytes already counted for another app, so avoid adding relay traffic to app totals. Pulse recognizes only some relays. Short-lived or protected processes may have no accessible path. Treat the numbers as estimates, especially when comparing them with an ISP bill.
+
+## Build and test
+
+Use PowerShell on Windows x64 with the .NET 10 SDK installed.
 
 ```powershell
 git clone https://github.com/alies85/pulse-monitor.git
@@ -35,13 +61,18 @@ cd pulse-monitor
 ./build.ps1
 ```
 
-Run `artifacts/setup/PulseSetup.exe` for a per-user installation with a Start menu shortcut and Windows notification registration. The local build is unsigned. It does not create an elevated sign-in task.
+The default build produces `artifacts/setup/PulseSetup.exe` and requires the x64 .NET 10 Desktop Runtime on the target PC. It creates a Start menu shortcut and registers Windows notifications. The installer does not create an elevated sign-in task.
 
-To reproduce the standalone GitHub download, run `./build.ps1 -ReleaseInstaller -SmokeTest`. The script verifies the embedded files without installing them and writes `SHA256SUMS.txt` beside the installer.
+| Command | Purpose |
+| --- | --- |
+| `dotnet run --project tests/Checks` | Run isolated tests for usage totals, alerts and retention. |
+| `./build.ps1 -SmokeTest` | Exercise WinUI controls, tab navigation and the tray menu in an interactive Windows session. |
+| `./build.ps1 -ReleaseInstaller -SmokeTest` | Build the standalone installer, verify the embedded files and write `SHA256SUMS.txt`. |
 
-For development, open `PulseMonitor.slnx` and select the Monitor project. Run `dotnet run --project tests/Checks` for isolated usage and alert tests. Use `./build.ps1 -SmokeTest` in a normal interactive Windows session to exercise WinUI controls, tab navigation and the tray menu.
+<details>
+<summary><strong>Explore the source</strong></summary>
 
-## How it works
+Open [PulseMonitor.slnx](PulseMonitor.slnx) and select the Monitor project.
 
 | Component | Responsibility |
 | --- | --- |
@@ -51,10 +82,10 @@ For development, open `PulseMonitor.slnx` and select the Monitor project. Run `d
 | [App](src/Monitor/App.cs) | Single-instance startup and Windows notification relay |
 | [Setup](src/Setup/Setup.cs) | Per-user installer and uninstaller |
 
-Adapter counters may include local traffic. VPN relays can count traffic already attributed to another process. Detection covers a small set of relay names. Short-lived or protected processes may have no accessible executable path. Do not use these estimates for billing. Upload caps depend on Windows NetQos support.
+</details>
 
-## Privacy and support
+## Support
 
-History stays on this PC. See the [privacy notice](PRIVACY.md) for storage, retention and removal. When [reporting a bug](https://github.com/alies85/pulse-monitor/issues), include your Windows version and reproduction steps. Remove personal paths and usage data from screenshots.
+[Report a bug](https://github.com/alies85/pulse-monitor/issues) with your Windows version and steps to reproduce it. Remove personal paths and usage data from screenshots before posting.
 
 Released under the [MIT license](LICENSE).
