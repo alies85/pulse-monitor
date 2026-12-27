@@ -28,7 +28,7 @@
 
 Pulse runs on **Windows 11** and **Windows 10 build 19041 or later** on x64 PCs.
 
-- **[Microsoft Store](https://apps.microsoft.com/detail/9N1KL4DSCNX4)** — Open the listing and select **Get** for a free installation. If the listing isn't available yet, use the GitHub installer below.
+- **[Microsoft Store](https://apps.microsoft.com/detail/9N1KL4DSCNX4)** — Open the listing and select **Get** for a free installation.
 - **[GitHub Releases](https://github.com/alies85/pulse-monitor/releases/latest)** — Download and run **PulseSetup.exe**. It installs for your Windows account and includes the .NET desktop runtime. GitHub builds are unsigned. To verify your download, compare `Get-FileHash .\PulseSetup.exe` with `SHA256SUMS.txt` from the same release.
 
 Updating from GitHub? Right-click the tray icon and choose **Exit Pulse** before running the new installer. Closing the window keeps Pulse running.
