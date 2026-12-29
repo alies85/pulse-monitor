@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support | Pulse Monitor</title>
+  <meta name="description" content="Contact the Pulse Monitor publisher, report a problem and get help with installation, app tracking and notifications.">
+  <link rel="icon" href="../assets/pulse.png" type="image/png">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="../"><img src="../assets/pulse.png" width="36" height="36" alt=""><span>Pulse Monitor</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../">Overview</a>
+      <a href="../support/" aria-current="page">Support</a>
+      <a href="../privacy/">Privacy</a>
+    </nav>
+  </div></header>
+  <main id="main" class="wrap content">
+    <p class="eyebrow">Pulse Monitor for Windows</p>
+    <h1>Support</h1>
+    <p class="intro">Get help with installation, traffic tracking, alerts and updates.</p>
+    <section class="contact" aria-labelledby="contact">
+      <div>
+        <h2 id="contact">Contact the publisher</h2>
+        <p>Open a support request in the official Pulse Monitor issue tracker. The publisher, <strong>alies85</strong>, can reply in the same thread. A GitHub account is required to post.</p>
+        <p>Include your Pulse version, Windows version, where you installed the app and the steps to reproduce the issue. Requests are public. Remove private paths and usage data from screenshots and logs.</p>
+      </div>
+      <a class="button primary" href="https://github.com/alies85/pulse-monitor/issues/new">Open a support request</a>
+      <a class="plain" href="https://github.com/alies85/pulse-monitor/issues">Browse existing requests</a>
+    </section>
+
+    <section class="section" aria-labelledby="troubleshooting">
+      <h2 id="troubleshooting">Troubleshooting</h2>
+      <div class="faq">
+        <details open><summary>How do I install or update Pulse?</summary><p>Install Pulse from the Microsoft Store or download <strong>PulseSetup.exe</strong> from the latest GitHub release. Before a manual update, right-click the tray icon and choose <strong>Exit Pulse</strong>. GitHub releases include a SHA-256 checksum file.</p></details>
+        <details><summary>Why are individual apps missing?</summary><p>Pulse starts with device-wide totals. Select <strong>Enable app tracking</strong> and approve the Windows administrator prompt, then generate network traffic and open <strong>Apps</strong>. Short-lived or protected processes may have limited details.</p></details>
+        <details><summary>Why is a notification missing?</summary><p>Open <strong>Alerts</strong> and select <strong>Send test notification</strong>. Check Windows notification settings for Pulse Monitor and check whether Do Not Disturb is active.</p></details>
+        <details><summary>How do I stop a traffic pause or upload cap?</summary><p>Select <strong>Resume</strong> in the Apps view or use <strong>Exit Pulse</strong> from the tray to remove active temporary rules on normal exit. Closing the window keeps Pulse running.</p></details>
+        <details><summary>Why don't the totals match my ISP bill?</summary><p>Network adapters can count local traffic. A VPN can also relay bytes already counted for another app. Treat the totals as estimates.</p></details>
+      </div>
+    </section>
+    <p class="note"><a href="../privacy/">Read the Pulse Monitor privacy notice</a> for details on local usage history and how to clear it.</p>
+  </main>
+  <footer class="wrap footer">
+    <span>Pulse Monitor · Published by alies85</span>
+    <nav aria-label="Footer navigation">
+      <a href="../support/">Support</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="https://github.com/alies85/pulse-monitor">Source on GitHub</a>
+    </nav>
+  </footer>
+</body>
+</html>

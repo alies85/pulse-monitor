@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy | Pulse Monitor</title>
+  <meta name="description" content="Read what Pulse Monitor measures, what stays on your PC and how to remove local history.">
+  <link rel="icon" href="../assets/pulse.png" type="image/png">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="../"><img src="../assets/pulse.png" width="36" height="36" alt=""><span>Pulse Monitor</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../">Overview</a>
+      <a href="../support/">Support</a>
+      <a href="../privacy/" aria-current="page">Privacy</a>
+    </nav>
+  </div></header>
+  <main id="main" class="wrap content">
+    <p class="eyebrow">Pulse Monitor for Windows</p>
+    <h1>Privacy notice</h1>
+    <p class="intro">Pulse Monitor processes network usage locally on Windows. The app requires no account and sends no usage history to the publisher. It runs no analytics, sells no data and includes no advertising.</p>
+
+    <section class="section">
+      <h2>What Pulse measures</h2>
+      <p>Pulse reads network adapter counters. If you approve administrator access, it also uses Windows network events to attribute byte counts to processes. Pulse may record dates, transfer totals, process names and IDs, executable paths, parent process names, file descriptions, alerts and preferences. Paths can contain your Windows username. Pulse does not record packet contents.</p>
+    </section>
+    <section class="section">
+      <h2>Storage and retention</h2>
+      <p>Pulse keeps local usage history and settings in <code>%LOCALAPPDATA%\PulseNet</code> for the desktop installer or the package’s app-data location when Windows redirects it. It keeps up to 90 recorded days and 200 recent alerts. Diagnostic files and recovery backups may remain longer. Windows may keep alerts with app names and traffic amounts in Notification Center.</p>
+    </section>
+    <section class="section">
+      <h2>Your controls</h2>
+      <p>Choose <strong>Exit Pulse</strong> from the tray to stop monitoring. Uninstalling the desktop edition preserves usage history. To clear that history, exit Pulse and delete the PulseNet data folder. Clear Windows notification history separately. Select <strong>Resume</strong> or exit normally to release active temporary traffic rules.</p>
+    </section>
+    <section class="section">
+      <h2>Contact</h2>
+      <p>Ask the publisher a question through the <a href="../support/">Pulse Monitor support page</a>. GitHub support requests are public. Remove personal data before posting.</p>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>Pulse Monitor · Published by alies85</span>
+    <nav aria-label="Footer navigation">
+      <a href="../support/">Support</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="https://github.com/alies85/pulse-monitor">Source on GitHub</a>
+    </nav>
+  </footer>
+</body>
+</html>
