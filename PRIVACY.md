@@ -8,6 +8,10 @@ Pulse reads adapter counters. With administrator approval, it uses Windows netwo
 
 Usage history and settings are stored under `%LOCALAPPDATA%\PulseNet`. The app keeps up to 90 recorded days and 200 recent alerts. Diagnostic files and recovery backups can remain longer. Windows may retain notifications in Notification Center. Alerts can display app names and traffic amounts.
 
+## Budgets and usage patterns
+
+Budgets use local adapter totals, including local network traffic while monitoring. Adaptive alerts keep up to 60 active 10-second byte samples per app for up to 256 app names. Use Reset learning in Alerts to clear those samples. Pulse compares local interface addresses in memory to estimate per-app VPN usage. It saves byte totals without saving the addresses. VPN totals are a subset of app usage.
+
 ## Your controls
 
 Exit Pulse from the tray to stop monitoring. Uninstalling the desktop edition preserves history. To erase local history, settings, backups and app logs, exit Pulse and delete the PulseNet folder listed above. Clear Windows notification history separately. Windows manages temporary firewall and QoS rules. Use Resume or exit normally to release active rules.

@@ -33,6 +33,18 @@ Pulse runs on **Windows 11** and **Windows 10 build 19041 or later** on x64 PCs.
 
 Updating from GitHub? Right-click the tray icon and choose **Exit Pulse** before running the new installer. Closing the window keeps Pulse running.
 
+## Why Pulse Monitor?
+
+When you use a hotspot or a capped plan, a spike on a chart leaves two questions. Which app caused it, and how much data is left? Pulse connects live usage to app names and lets you pause outbound traffic from the same window. It's free, MIT-licensed and keeps your history on your PC. No account, subscription or extra network driver is required.
+
+### In development for 3.9.x
+
+A native Windows alert puts the app name and average speed first. The next line explains the volume, interval and learned context when available. Your speed threshold works immediately, even with learning off.
+
+> **Browser · 3.20 MB/s**
+>
+> Speed alert · 32 MB in 10s · Usual high 0.85 MB/s
+
 ## Find out where your data went
 
 | What you want to know | Where to look |
@@ -41,9 +53,12 @@ Updating from GitHub? Right-click the tray icon and choose **Exit Pulse** before
 | Which app caused that spike? | **Apps** shows live traffic and daily usage. Select an app to inspect available process details and executable paths. |
 | Can I stop a transfer? | In **Apps → Manage**, pause outbound traffic or set an upload limit for a supported executable. Use **Resume** to remove the rule. |
 | Can Windows warn me next time? | **Alerts** checks a ten-second burst and a rolling one-minute total. Each app has a two-minute cooldown. |
+| Is this app behaving unusually? | **Alerts (3.9.x preview)** learns from ten-second intervals of at least 1 MB. After 12 samples, it looks for two consecutive intervals each reaching 5 MB and three times the 90th percentile of recent substantial transfers. |
+| How much data do I have left? | **Budgets (3.9.x preview)** tracks daily and calendar-month allowances in decimal GB. Set either to zero to turn it off. The forecast uses up to five minutes of recent traffic after 30 seconds of monitoring. |
+| Which apps used the VPN? | **Apps → VPN traffic only (3.9.x preview)** shows traffic attributed to local tunnel addresses while app tracking was on. History also shows this subset. Local proxy traffic and short-lived processes may be missing. |
 | Was yesterday different? | **History** keeps up to 90 recorded days. Expand a date to compare apps side by side. |
 
-**Administrator access is optional.** Device totals and alerts work immediately. Choose **Enable app tracking** and approve the Windows prompt for per-app monitoring and traffic controls. Upload limits require Windows NetQos. Exiting normally releases temporary rules.
+**Administrator access is optional.** Device totals and alerts work immediately. Choose **Enable app tracking** and approve the Windows prompt for per-app monitoring and traffic controls. Upload limits require Windows NetQos. Some VPN adapters do not enforce these limits. Exiting normally releases temporary rules.
 
 ## Privacy and accuracy
 
