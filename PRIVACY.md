@@ -10,7 +10,7 @@ Usage history and settings are stored under `%LOCALAPPDATA%\PulseNet`. The app k
 
 ## Budgets and usage patterns
 
-Budgets use local adapter totals, including local network traffic while monitoring. Adaptive alerts keep up to 60 active 10-second byte samples per app for up to 256 app names. Use Reset learning in Alerts to clear those samples. Pulse compares local interface addresses in memory to estimate per-app VPN usage. It saves byte totals without saving the addresses. VPN totals are a subset of app usage.
+Budgets use local adapter totals, including local network traffic while monitoring. Adaptive alerts keep up to 63 active 10-second samples (total bytes, uploaded bytes and hour when available) per app for up to 256 app names. Use Reset learning in Alerts to clear those samples. Pulse compares local interface addresses in memory to estimate per-app VPN usage. It saves byte totals without saving the addresses. VPN totals are a subset of app usage.
 
 ## Your controls
 
