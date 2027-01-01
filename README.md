@@ -39,11 +39,11 @@ When you use a hotspot or a capped plan, a spike on a chart leaves two questions
 
 ### In development for 3.9.x
 
-A native Windows alert puts the app name and average speed first. The next line explains the volume, interval and learned context when available. Your speed threshold works immediately, even with learning off.
+A native Windows alert shows the app name, data used and time window first. The next line shows average speed and learned context when available. Your speed threshold works immediately, even with learning off.
 
-> **Browser · 3.20 MB/s**
+> **Browser · 32 MB in 10s**
 >
-> Speed alert · 32 MB in 10s · Usual high 0.85 MB/s
+> 3.20 MB/s · Speed alert · Usual high 0.85 MB/s
 
 ## Find out where your data went
 
